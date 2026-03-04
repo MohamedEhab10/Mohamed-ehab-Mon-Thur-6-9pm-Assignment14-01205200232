@@ -1,0 +1,60 @@
+*{
+ margin: 0;
+ box-sizing: border-box;
+
+}
+section {
+  background-color: #0a0a0a;
+}
+.home-back {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(38,38,38,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38,38,38,0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.home-title h1{
+  font-size: 70px;
+}
+
+.home-title p {
+  font-size: 20px;
+  width: 60%;
+}
+.stats-card {
+  background-color: #161616cc;
+  border: 1px solid #262626;
+  border-radius: 20px;
+  padding: 15px 35px;
+}
+.stats-card i{
+  color: var(--main-color);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+.stats-card h2{
+  color: var(--main-color);
+  font-size: 30px;
+  font-weight: 700;
+}
+.stats-card p {
+  color: var(--color-gray);
+}
+@media (max-width: 768px) {
+     .stats-card {
+    width: 45%;
+  }
+  .home-title h1 {
+    font-size: 48px;
+  }
+  .home-title p {
+    font-size: 20px;
+  }
+  .hero-text h2{
+    font-size: 36px;
+  }
+  .hero-text p {
+    font-size: 18px;
+  }
+}

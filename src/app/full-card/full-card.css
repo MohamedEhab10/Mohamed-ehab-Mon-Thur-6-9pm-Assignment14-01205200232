@@ -1,0 +1,39 @@
+.over-screen {
+  background: linear-gradient(to top, black, transparent);
+}
+.hero-image img{
+  object-fit:cover;
+}
+.hero-tab {
+  background-color: rgba(0, 0, 0, 0.5);
+  font-size: 14px;
+}
+p{
+  width: fit-content;
+}
+.hero-desc a, i{
+  font-size: 14px;
+  color: #C0C2C1;
+}
+.hero-desc button {
+  background-color: #ff6900;
+  font-size: 14px;
+}
+h1 {
+  font-size: 65px;
+}
+.avatar-image img {
+  border: 2px solid #ff6900;
+}
+.avatar {
+  background-color: #1D1F21;
+}
+.title  {
+  background-color: #211309;
+  border: 1px solid #ff6900;
+}
+.article-question i {
+   background-color: #211309;
+  border: 1px solid #ff6900;
+  color: #ff6900;
+}

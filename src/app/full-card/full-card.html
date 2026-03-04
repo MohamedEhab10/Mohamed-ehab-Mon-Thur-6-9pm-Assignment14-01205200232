@@ -1,0 +1,98 @@
+<section class="full-card">
+  <div class="hero-section overflow-hidden vh-100 position-relative">
+    <div class="over-screen position-absolute start-0 end-0 bottom-0 vh-100">
+      <div class="container position-absolute">
+        <div class="row px-5">
+          <div class="hero-tab mt-5 color-gray col-3 text-center p-2 rounded-4">
+            <a routerLink="/home"><i class="fa-solid fa-home color-gray ms-2"></i></a>
+            <i class="fa-solid fa-chevron-left ms-1"></i>
+            <a routerLink="/blog" class="color-gray ms-2" href="">المدونة</a>
+            <i class="fa-solid fa-chevron-left ms-1"></i>
+            <a class="main-color">{{ post?.category }}</a>
+          </div>
+        </div>
+        <div class="row px-5">
+          <div class="hero-desc m-5 col-5">
+            <button class="btn text-white fw-bold rounded-5 ms-3">{{ post?.category }}</button>
+            <i class="fa-regular fa-calendar color-gray ms-1"></i>
+            <a class="color-gray col-1 ms-3">{{ post?.date }}</a>
+            <i class="fa-regular fa-clock color-gray ms-1"></i>
+            <a class="color-gray">{{ post?.readTime }}</a>
+          </div>
+          <h1 class="text-white fw-bold me-5 mb-4">{{ post?.title }}</h1>
+          <div class="avatar col-3 me-5 p-2 rounded-4 border border-1">
+            <div class="row justify-content-center">
+              <div class="avatar-image col-4 align-self-center">
+                <img class="w-100 rounded-circle" [src]="post?.author.avatar" alt="" />
+              </div>
+              <div class="avatar-name col-6 align-self-center">
+                <h5 class="text-white fw-bold mb-0">{{ post?.author.name }}</h5>
+                <p class="color-gray">{{ post?.author.role }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img [src]="post?.image" class="w-100 overflow-y-hidden" alt="" />
+    </div>
+  </div>
+</section>
+<section class="text bg-black p-5">
+  <div class="row justify-content-between">
+    <div class="container-fluid col-8">
+      <div class="title mb-5 col-12 py-3 rounded-4">
+        <p class="fst-italic me-5 fs-5 text-white">"{{ post?.excerpt }}"</p>
+      </div>
+      <p class="fs-5 text-white mb-5 fs-6">
+        الساعة الذهبية هي أكثر الأوقات سحراً للتصوير الفوتوغرافي. ذلك الوقت القصير بعد شروق الشمس
+        وقبل غروبها حيث يكون الضوء ناعماً ودافئاً وساحراً.
+      </p>
+      <div class="articles">
+        <div class="article-question row mb-5">
+          <i class="fa-solid fa-camera col-2 fs-2 ms-3 align-self-center p-1 rounded-3"></i>
+          <h2 class="col-5 px-0 text-white fw-bold">لماذا الساعة الذهبية؟</h2>
+          <p class="mt-4 fs-5 text-white">
+            الضوء خلال هذا الوقت له صفات فريدة: ظلال طويلة ناعمة، ألوان دافئة ذهبية، وتباين منخفض
+            يجعل كل شيء يبدو أجمل. البورتريهات تكتسب توهجاً طبيعياً والمناظر الطبيعية تتحول إلى
+            لوحات فنية.
+          </p>
+        </div>
+        <div class="article-question row mb-5">
+          <i class="fa-solid fa-camera col-2 fs-2 ms-3 align-self-center p-1 rounded-3"></i>
+          <h2 class="col-5 px-0 text-white fw-bold">التحضير المسبق</h2>
+          <p class="mt-4 fs-5 text-white">
+            خطط لجلسة التصوير مسبقاً. استخدم تطبيقات مثل PhotoPills لمعرفة وقت الساعة الذهبية بدقة
+            في موقعك. وصل قبل 30 دقيقة لاختيار أفضل زاوية.
+          </p>
+        </div>
+        <div class="article-question row mb-5">
+          <i class="fa-solid fa-camera col-2 fs-2 ms-3 align-self-center p-1 rounded-3"></i>
+          <h2 class="col-5 px-0 text-white fw-bold">إعدادات الكاميرا</h2>
+          <p class="mt-4 fs-5 text-white">
+            استخدم ISO منخفض للحصول على أقل ضوضاء. فتحة العدسة تعتمد على ما تريد: f/1.8-f/2.8
+            للبورتريهات مع خلفية ضبابية، أو f/8-f/11 للمناظر الطبيعية الحادة.
+          </p>
+        </div>
+        <div class="article-question row mb-5">
+          <i class="fa-solid fa-camera col-2 fs-2 ms-3 align-self-center p-1 rounded-3"></i>
+          <h2 class="col-5 px-0 text-white fw-bold">التكوين الفني</h2>
+          <p class="mt-4 fs-5 text-white">
+            ضع الشمس خلف موضوعك للحصول على تأثير الإضاءة الخلفية الساحر. أو استخدمها كمصدر جانبي
+            لإبراز الملمس والعمق.
+          </p>
+        </div>
+        <div class="article-question row mb-5">
+          <i class="fa-solid fa-camera col-2 fs-2 ms-3 align-self-center p-1 rounded-3"></i>
+          <h2 class="col-5 px-0 text-white fw-bold">الخلاصة</h2>
+          <p class="mt-4 fs-5 text-white">
+            الساعة الذهبية هي هدية للمصورين. استغلها جيداً وستحصل على صور لا تُنسى تتميز بجمالها
+            الطبيعي.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="container col-3"></div>
+  </div>
+</section>

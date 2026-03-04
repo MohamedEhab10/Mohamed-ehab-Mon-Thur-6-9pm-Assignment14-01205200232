@@ -1,0 +1,78 @@
+<nav
+  class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-1 border-dark fixed-top"
+>
+  <div class="container-fluid my-2 justify-content-md-between">
+    <div class="right-side row col-md-4 col-lg-3 justify-content-lg-center">
+      <div class="logo-img p-0 align-self-center">
+        <img class="w-100" src="/logo-GdqARQRt.png" alt="" />
+      </div>
+      <div class="logo-text col-sm-8 col-lg-7 align-self-center">
+        <h5 class="text-white fw-medium">عدسة</h5>
+        <p class="main-color">عالم التصوير الفوتوغرافي</p>
+      </div>
+    </div>
+    <div class="center-side col-md-4 col-lg-3 col-xl-3 py-2 text-center">
+      <a class="btn color-gray" routerLinkActive="active-nav" routerLink="home">الرئيسية</a>
+      <a class="btn color-gray" routerLinkActive="active-nav" routerLink="blog">المدونة</a>
+      <a class="btn color-gray" routerLinkActive="active-nav" routerLink="about">من نحن</a>
+    </div>
+    <div class="toggler row col-5">
+      @if (!isOpen) {
+        <div class="toggle-btn col-10 text-start">
+          <i
+            class="fa-solid fa-bars color-gray fs-4 rounded-3 py-3 pe-4 ps-5"
+            (click)="toggler()"
+          ></i>
+        </div>
+      }
+      @if (isOpen) {
+        <i
+          class="fa-solid fa-xmark d-block w-100 text-start mb-2 fs-4 color-gray"
+          (click)="toggler()"
+        ></i>
+      }
+      @if (isOpen) {
+        <div class="menu">
+          <div class="mobile-menu row py-2 text-center">
+            <a
+              class="btn color-gray col-12 text-end"
+              routerLinkActive="active-nav"
+              routerLink="home"
+              (click)="toggler()"
+              >الرئيسية</a
+            >
+            <a
+              class="btn color-gray col-12 text-end"
+              routerLinkActive="active-nav"
+              routerLink="blog"
+              (click)="toggler()"
+              >المدونة</a
+            >
+            <a
+              class="btn color-gray col-12 text-end mb-2"
+              routerLinkActive="active-nav"
+              routerLink="about"
+              (click)="toggler()"
+              >من نحن</a
+            >
+            <button
+              class="btn text-white button-color rounded-5 col-12"
+              routerLink="blog"
+              (click)="toggler()"
+            >
+              ابدأ القراءة
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+    <div
+      class="left-side col-sm-4 col-lg-3 col-xl-2 row justify-content-sm-center justify-content-lg-start"
+    >
+      <i class="fa-solid fa-magnifying-glass col-1 color-gray align-self-center"></i>
+      <button class="btn text-white button-color rounded-5 col-8" routerLink="blog">
+        ابدأ القراءة
+      </button>
+    </div>
+  </div>
+</nav>

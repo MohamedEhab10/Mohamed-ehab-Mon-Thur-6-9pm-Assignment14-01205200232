@@ -1,0 +1,35 @@
+*{
+ margin: 0;
+ box-sizing: border-box;
+ direction: rtl;
+font-family: Tajawal, system-ui, -apple-system, sans-serif;
+  /* scrollbar-width: thin; */
+  scroll-behavior: smooth;
+  scrollbar-color: #F97316 transparent;
+}
+::selection {
+background-color: orange;
+color: white;
+}
+
+body {
+  padding-top: 60px;
+}
+@font-face {
+  font-family: 'tajawal';
+  src: url(./assets/Tajawal-Regular.ttf);
+}
+:root{
+  --main-color: #ff8904cc;
+  --color-gray: #a1a1a1;
+  --button-color: #f54a00;
+}
+.main-color {
+  color: var(--main-color);
+}
+.color-gray {
+  color: var(--color-gray);
+}
+a{
+  text-decoration: none;
+}

@@ -1,0 +1,70 @@
+.social-title h4{
+  background-color: #f54a00;
+  width: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #f54a006e;
+}
+.social-desc p{
+  font-size: 14px;
+}
+.social-apps a{
+  font-size: 20px;
+  background-color: #161616;
+  padding: 5px 10px 5px;
+  border-radius: 10px;
+  border: 1px solid rgb(38, 38, 38);
+  transition: all 0.3s;
+}
+.social-apps a:hover{
+  transform: scale(1.1);
+  background-color: #f54a00;
+  color: white;
+}
+li{
+  list-style: none;
+  transition: all 0.3s;
+}
+li a{
+  transition: all 0.3s;
+}
+li:hover {
+  transform: translateX(-4px);
+}
+li:hover a{
+  color: #f54a00;
+
+}
+li:hover i{
+  opacity: 100%;
+  color: #f54a00;
+  transform: translateX(-4px);
+}
+li i{
+  opacity: 0;
+  transition: all 0.3s;
+}
+.text-after::after {
+  content: "";
+  position: absolute;
+  background-color: #f54a00;
+  width: 30px;
+  height: 2px;
+  top: 15px;
+  left: 100%;
+  border-radius: 15px;
+}
+.look-part input{
+  border: 1px solid rgb(38, 38, 38);
+  outline: none;
+}
+.look-part input:focus {
+  outline: none;
+  border: 2px solid #f54a00;
+}
+.look-part button {
+  background-color: #f54a00;
+  transition: all 0.3s ;
+}
+.look-part button:hover {
+  transform: translateY(-1px);
+}

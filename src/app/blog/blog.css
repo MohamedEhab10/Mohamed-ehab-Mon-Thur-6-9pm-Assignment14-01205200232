@@ -1,0 +1,181 @@
+*{
+ margin: 0;
+ box-sizing: border-box;
+
+}
+section {
+  background-color: #0a0a0a;
+
+}
+.filter-part input{
+  height: fit-content;
+}
+.home-back {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(38,38,38,0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38,38,38,0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.home-title h1{
+  font-size: 72px;
+}
+
+.home-title p {
+  font-size: 25px;
+}
+.buttons button{
+  border-radius: 30px;
+  color: white;
+  font-weight: 600;
+}
+.buttons .yellow {
+  background-color: #F56C13;
+  transition: all 0.3s;
+}
+.buttons .yellow:hover {
+  transform: translateY(-2px);
+}
+.buttons .yellow:hover i{
+  transform: translateX(-3px);
+}
+.buttons .no-color {
+  border: 1px solid var(--color-gray);
+  transition: all 0.3s;
+}
+.buttons .no-color:hover {
+  background-color: #2C180A;
+  border: 1px solid #F56C13;
+  color: var(--main-color)
+}
+.stats-card {
+  background-color: #161616cc;
+  border: 1px solid #262626;
+  border-radius: 20px;
+  padding: 10px;
+  transition: all 0.3s;
+}
+.stats-card:hover {
+  transform: scale(1.1);
+}
+.stats-card i{
+  color: var(--main-color);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+.stats-card h2{
+  color: var(--main-color);
+  font-size: 30px;
+  font-weight: 700;
+}
+.stats-card p {
+  color: var(--color-gray);
+}
+.taps button {
+  background-color: #161616;
+  color: var(--color-gray);
+  border-radius: 15px;
+  border: 1px solid #262626;
+}
+.active-btn {
+  background-color: #F56C13 !important;
+  color: white !important;
+  font-weight: 600 !important;
+}
+.port-view {
+  background-color: #161616cc;
+  border: 1px solid #262626;
+}
+.port-card {
+    background-color: #161616cc;
+  border: 1px solid #262626;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.port-card:hover {
+  transform: translateY(-3px);
+}
+
+.port-desc p {
+  top: 10px;
+  right: 25px;
+  font-size: 13px;
+  background-color: #0a0a0ac7;
+  padding: 5px 10px;
+  border-radius: 15px;
+}
+.text-hov{
+  transition: all 0.3s;
+  color: white;
+}
+.port-card:hover .text-hov{
+  color: #F56C13;
+}
+.text-desc p {
+  font-size: 13px;
+  width: 80%;
+}
+.image-name p{
+  font-size: 13px;
+}
+.avatar {
+  width: 30%;
+  height: fit-content;
+}
+.left-footer {
+  background-color: #391e0b;
+  border: 1px solid #77380e;
+  color: var(--main-color);
+  border-radius: 50%;
+  padding: 0 2px;
+}
+.port-card:hover .left-footer {
+  background-color: #F56C13;
+  color: white;
+}
+.scroll-numbers button {
+  padding: 10px;
+
+  margin-left: 5px;
+  width: 5%;
+  border-radius: 15px;
+  color: var(--color-gray);
+  text-align: center;
+  transition: all 0.3s;
+}
+.scroll-numbers button:hover {
+  border: 1px solid #F56C13;
+}
+.btn-real {
+  background-color: #161616cc;
+  border: 1px solid #262626;
+}
+.filter-part input:focus {
+  outline: #F56C13;
+  border: 2px solid #F56C13;
+}
+@media (max-width: 767px) {
+  .home-title h1 {
+    font-size: 36px;
+  }
+  .home-title p {
+    font-size: 20px;
+  }
+  .taps button{
+    font-size: 13px;
+    margin-bottom: 10px;
+    border-radius: 10px !important;
+  }
+  .scroll-numbers button {
+    width: 12%;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+   .taps button{
+    font-size: 14px;
+    margin-bottom: 10px;
+    border-radius: 10px !important;
+  }
+}

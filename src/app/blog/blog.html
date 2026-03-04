@@ -1,0 +1,177 @@
+<section class="position-relative min-vh-100 d-flex align-items-center">
+  <div class="home-back position-absolute"></div>
+  <div
+    class="home-title position-relative text-center row justify-content-center align-items-center col-12"
+  >
+    <h1 class="text-white fw-bold mb-4 col-12 m-auto mt-5">
+      استكشف <span class="main-color"> مقالاتنا </span><br />
+    </h1>
+    <p class="color-gray col-sm-12 col-lg-6 mb-4">
+      اكتشف الدروس والرؤى وأفضل الممارسات للتطوير الحديث
+    </p>
+  </div>
+</section>
+<section class="portraits bg-black p-5">
+  <div class="container-fluid">
+    <div class="filter-part row justify-content-between p-3 border-bottom mb-5">
+      <input
+        type="text"
+        class="rounded-3 py-2 bg-dark mb-1 col-sm-12 col-md-5 col-lg-3 text-white align-self-center"
+        placeholder="ابحث في المقالات..."
+        (keyup)="filterInput($event)"
+      />
+
+      <div class="taps row col-sm-12 col-md-7 col-lg-8 gap-2 justify-content-center">
+        <button
+          (click)="setCategory('جميع المقالات')"
+          class="col-5 col-md-4 col-lg-3 col-xl-2 py-2"
+          [class.active-btn]="selectedCat === 'جميع المقالات'"
+        >
+          جميع المقالات
+        </button>
+        <button
+          (click)="setCategory('إضاءة')"
+          class="col-3 col-lg-2 col-xl-1 py-2"
+          [class.active-btn]="selectedCat === 'إضاءة'"
+        >
+          إضاءة
+        </button>
+        <button
+          (click)="setCategory('بورتريه')"
+          class="col-3 col-lg-2 col-xl-1 py-2"
+          [class.active-btn]="selectedCat === 'بورتريه'"
+        >
+          بورتريه
+        </button>
+        <button
+          (click)="setCategory('مناظر طبيعية')"
+          class="col-5 col-lg-3 col-xl-2 py-2"
+          [class.active-btn]="selectedCat === 'مناظر طبيعية'"
+        >
+          مناظر طبيعية
+        </button>
+        <button
+          (click)="setCategory('تقنيات')"
+          class="col-3 col-lg-2 col-xl-1 py-2"
+          [class.active-btn]="selectedCat === 'تقنيات'"
+        >
+          تقنيات
+        </button>
+        <button
+          (click)="setCategory('معدات')"
+          class="col-3 col-lg-2 col-xl-1 py-2"
+          [class.active-btn]="selectedCat === 'معدات'"
+        >
+          معدات
+        </button>
+      </div>
+    </div>
+    <div class="port-cards">
+      <div class="upper-part row justify-content-between mb-5">
+        <div class="port-number col-6 py-2">
+          <p class="color-gray">
+            عرض <span class="fw-bold text-white">{{ totalNumber() }}</span> مقالات
+          </p>
+        </div>
+        <div class="port-view rounded-3 col-4 col-md-2 col-lg-1 row p-0">
+          <div class="table-view p-0 col-3 align-self-center ms-3">
+            <button class="btn"><i class="fa-solid fa-table-cells fs-5 color-gray"></i></button>
+          </div>
+          <div class="hamburger p-0 col-3 align-self-center">
+            <button class="btn"><i class="fa-solid fa-bars fs-5 color-gray"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="row mb-4">
+        @for (post of pagePosts(); track $index) {
+          <div class="inner col-md-6 col-lg-4 p-2">
+            <a [routerLink]="['/blog', post.slug]">
+              <div class="port-card rounded-5 position-relative p-0">
+                <div class="port-desc">
+                  <p class="fw-bold text-white position-absolute">{{ post.category }}</p>
+                </div>
+                <div class="port-image rounded-top-5">
+                  <img class="w-100 rounded-top-5" [src]="post.image" alt="" />
+                </div>
+                <div class="text-part p-3">
+                  <div class="minutes-read row col-12 me-3 mb-2">
+                    <div class="minutes-icon col-1 p-0 m-0 text-center align-self-center">
+                      <i class="fa-regular fa-clock color-gray"></i>
+                    </div>
+                    <p class="color-gray col-11">{{ post.readTime }} • {{ post.date }}</p>
+                  </div>
+                  <div class="text-desc me-3 border-bottom mb-3">
+                    <h5 class="text-hov fs-5 mb-2 fw-bold">
+                      {{ post.title }}
+                    </h5>
+                    <p class="color-gray w-100 mb-3">{{ post.excerpt }}</p>
+                  </div>
+                  <div class="port-footer row justify-content-between">
+                    <div class="right-footer row col-10">
+                      <div class="avatar">
+                        <img class="w-100 rounded-circle" [src]="post.author.avatar" alt="" />
+                      </div>
+                      <div class="image-name col-8 my-auto">
+                        <h6 class="text-white fw-bold">{{ post.author.name }}</h6>
+                        <p class="color-gray">{{ post.author.role }}</p>
+                      </div>
+                    </div>
+                    <div class="left-footer col-1 align-self-center">
+                      <i class="fa-solid fa-chevron-left"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        }
+      </div>
+      <div class="scroll-numbers row justify-content-center w-100 mb-2">
+        <button (click)="prevPage()" class="btn-real col-3" [disabled]="currentPage === 0">
+          <i class="fa-solid fa-chevron-right align-self-center ms-2"></i>
+        </button>
+        <button
+          (click)="currentPage = 0"
+          class="col-2 col-md-1 btn-real"
+          [class.active-btn]="currentPage === 0"
+        >
+          1
+        </button>
+        <button
+          (click)="currentPage = 1"
+          class="col-1 btn-real"
+          [class.active-btn]="currentPage === 1"
+        >
+          2
+        </button>
+        <button
+          (click)="currentPage = 2"
+          class="col-1 btn-real"
+          [class.active-btn]="currentPage === 2"
+        >
+          3
+        </button>
+        <button
+          (click)="currentPage = 3"
+          class="col-1 btn-real"
+          [class.active-btn]="currentPage === 3"
+        >
+          4
+        </button>
+        <button
+          (click)="currentPage = 4"
+          class="col-1 btn-real"
+          [class.active-btn]="currentPage === 4"
+        >
+          5
+        </button>
+        <button (click)="nextPage()" class="btn-real">
+          <i class="fa-solid fa-chevron-left col-1 align-self-center text-center color-gray"></i>
+        </button>
+      </div>
+      <p class="color-gray text-center">
+        صفحة <span>{{ currentPage + 1 }}</span> من <span>5</span>
+      </p>
+    </div>
+  </div>
+</section>

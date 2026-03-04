@@ -1,0 +1,188 @@
+<section class="page position-relative min-vh-100 d-flex align-items-center p-5 overflow-hidden">
+  <div class="home-back"></div>
+  <div class="home-text position-relative row">
+    <div class="home-title text-center row justify-content-center align-items-center col-12">
+      <h1 class="text-white fw-bold mb-4 col-12 m-auto mt-5">
+        اكتشف <span class="main-color">فن</span><br />
+        التصوير الفوتوغرافي
+      </h1>
+      <p class="color-gray col-sm-12 col-md-12 col-lg-6 mb-4">
+        انغمس في أسرار المحترفين ونصائح عملية لتطوير مهاراتك في التصوير.
+      </p>
+    </div>
+    <div class="buttons row justify-content-center p-4 gap-3">
+      <button routerLink="/blog" class="yellow btn col-sm-12 col-md-5 col-lg-3 col-xl-2 py-3">
+        <span>استكشف المقالات </span> <i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <button routerLink="/about" class="no-color btn col-sm-12 col-md-5 col-lg-3 col-xl-2 py-3">
+        <i class="fa-solid fa-circle-info"></i><span> اعرف المزيد</span>
+      </button>
+    </div>
+    <div class="stats container">
+      <div class="row justify-content-evenly text-center m-auto">
+        <div class="stats-card col-sm-2 mb-2">
+          <i class="fa-solid fa-newspaper"></i>
+          <h2>50+</h2>
+          <p>مقالة</p>
+        </div>
+        <div class="stats-card col-sm-2 mb-2">
+          <i class="fa-solid fa-users"></i>
+          <h2>+10ألف</h2>
+          <p>قارئ</p>
+        </div>
+        <div class="stats-card col-sm-2 mb-2">
+          <i class="fa-solid fa-folder-open"></i>
+          <h2>4</h2>
+          <p>تصنيفات</p>
+        </div>
+        <div class="stats-card col-sm-2 mb-2">
+          <i class="fa-solid fa-pen-nib"></i>
+          <h2>6</h2>
+          <p>كاتب</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero-section p-md-5">
+  <div class="main-hero container-fluid h-100 mx-auto">
+    <div class="hero-title row justify-content-md-between mb-5">
+      <div class="hero-text col-sm-12 col-md-6 text-white">
+        <h2 class="fw-bold mb-3">مقالات مختارة</h2>
+        <p class="color-gray mb-2">محتوى منتقى لبدء رحلة تعلمك</p>
+      </div>
+      <div class="hero-btn btn col-sm-5 col-md-3 align-self-end">
+        <button routerLink="/blog" class="btn yellow">
+          عرض الكل <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+    </div>
+    <div class="container-fluid">
+      @for (post of Favourites(); track $index) {
+        <a [routerLink]="['/blog', post.slug]">
+          <div class="hero-card rounded-5 row mb-4">
+            <div class="hero-right p-0 col-sm-12 col-md-6 position-relative">
+              <h6 class="position-absolute text-white fw-bold">
+                <i class="fa-solid fa-star"></i> مميز
+              </h6>
+              <div class="hero-image rounded-end-5">
+                <img class="rounded-end-5" [src]="post.image" alt="" />
+              </div>
+            </div>
+            <div class="image-title p-3 p-md-4 p-lg-5 col-sm-12 col-md-6 rounded-start-5">
+              <div class="upper-desc row mb-3">
+                <h6 class="main-color fw-bold col-5 col-lg-3 pt-1 text-center">
+                  {{ post.category }}
+                </h6>
+                <div class="minutes-read row col-7 col-md-7 col-lg-8">
+                  <div class="minutes-icon col-1 p-0 ms-2">
+                    <i class="fa-regular fa-clock color-gray"></i>
+                  </div>
+                  <p class="color-gray col-10">{{ post.readTime }}</p>
+                </div>
+              </div>
+              <div class="description">
+                <h3 class="mb-3 fs-2 fw-bold b">{{ post.title }}</h3>
+                <p class="color-gray mb-2">
+                  {{ post.excerpt }}
+                </p>
+              </div>
+              <div class="card-footer row justify-content-between m-auto">
+                <div class="right-footer row col-7">
+                  <div class="avatar p-0">
+                    <img class="w-100 rounded-circle" [src]="post.author.avatar" alt="" />
+                  </div>
+                  <div class="image-name col-7 col-md-6 my-auto">
+                    <h6 class="text-white fw-bold">{{ post.author.name }}</h6>
+                    <p class="color-gray">{{ post.author.role }}</p>
+                  </div>
+                </div>
+                <div class="footer-button row col-5 p-0 align-self-center">
+                  <a class="main-color fw-bold col-6 text-start ms-4 ms-md-3 ms-lg-0" href=""
+                    >اقرأ المقال
+                  </a>
+                  <i class="fa-solid fa-arrow-left main-color my-auto"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="category-section p-5">
+  <div class="category-title text-center mb-5">
+    <h2 class="text-white fw-bold">استكشف حسب الموضوع</h2>
+    <p class="color-gray">اعثر على محتوى مصمم حسب اهتماماتك</p>
+  </div>
+  <div class="container-fluid">
+    <div class="row gap-3">
+      <div class="cat-card row col-sm-5 rounded-4 border border-1 border-dark px-0 py-2 p-lg-4">
+        <div class="right-cat col-4">
+          <div class="cat-icon rounded-4 mb-3">
+            <i class="fa-solid fa-sun main-color"></i>
+          </div>
+          <h5 class="text-white fw-bold mb-1">إضاءة</h5>
+          <p class="color-gray">3 مقالة</p>
+        </div>
+        <div class="arrow col-2 align-self-center text-white">
+          <i class="fa-solid fa-chevron-left"></i>
+        </div>
+      </div>
+
+      <div class="cat-card row col-sm-5 rounded-4 border border-1 border-dark px-0 py-2 p-lg-4">
+        <div class="right-cat col-4">
+          <div class="cat-icon rounded-4 mb-3">
+            <i class="fa-solid fa-user main-color"></i>
+          </div>
+          <h5 class="text-white fw-bold mb-1">بورتريه</h5>
+          <p class="color-gray">3 مقالة</p>
+        </div>
+        <div class="arrow col-2 align-self-center text-white">
+          <i class="fa-solid fa-chevron-left"></i>
+        </div>
+      </div>
+
+      <div class="cat-card row col-sm-5 rounded-4 border border-1 border-dark px-0 py-2 p-lg-4">
+        <div class="right-cat col-4">
+          <div class="cat-icon rounded-4 mb-3">
+            <i class="fa-solid fa-mountain-sun main-color"></i>
+          </div>
+          <h5 class="text-white fw-bold mb-1">مناظر طبيعية</h5>
+          <p class="color-gray">2 مقالة</p>
+        </div>
+        <div class="arrow col-2 align-self-center text-white">
+          <i class="fa-solid fa-chevron-left"></i>
+        </div>
+      </div>
+
+      <div class="cat-card row col-sm-5 rounded-4 border border-1 border-dark px-0 py-2 p-lg-4">
+        <div class="right-cat col-4">
+          <div class="cat-icon rounded-4 mb-3">
+            <i class="fa-solid fa-sliders main-color"></i>
+          </div>
+          <h5 class="text-white fw-bold mb-1">تقنيات</h5>
+          <p class="color-gray">5 مقالة</p>
+        </div>
+        <div class="arrow col-2 align-self-center text-white">
+          <i class="fa-solid fa-chevron-left"></i>
+        </div>
+      </div>
+      <div class="cat-card row col-sm-5 rounded-4 border border-1 border-dark px-0 py-2 p-lg-4">
+        <div class="right-cat col-4">
+          <div class="cat-icon rounded-4 mb-3">
+            <i class="fa-solid fa-sun main-color"></i>
+          </div>
+          <h5 class="text-white fw-bold mb-1">معدات</h5>
+          <p class="color-gray">3 مقالة</p>
+        </div>
+        <div class="arrow col-2 align-self-center">
+          <i class="fa-solid fa-chevron-left text-white"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
